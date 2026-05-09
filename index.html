@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Faraway — Ambient Soundscapes</title>
+  <meta name="description" content="Ambient soundscapes for sleep, focus, and calm. Mix from a curated library, or let AI craft the perfect mood. Drift wherever you need to be." />
+  <meta name="theme-color" content="#0A0E1A" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Faraway — Ambient Soundscapes" />
+  <meta property="og:description" content="Drift wherever you need to be." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://getfaraway.app" />
+  <meta property="og:image" content="https://getfaraway.app/og.png" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Faraway — Ambient Soundscapes" />
+  <meta name="twitter:description" content="Drift wherever you need to be." />
+  <meta name="twitter:image" content="https://getfaraway.app/og.png" />
+
+  <link rel="icon" type="image/png" href="/favicon.png" />
+
+  <style>
+    :root {
+      --bg: #0A0E1A;
+      --bg-2: #0F1424;
+      --text: #F5F5F7;
+      --text-dim: #A0A8B8;
+      --accent-purple: rgba(147, 112, 219, 0.18);
+      --accent-blue: rgba(70, 130, 200, 0.16);
+      --accent-green: rgba(80, 160, 140, 0.12);
+      --border: rgba(245, 245, 247, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+      font-size: 17px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Atmospheric blobs */
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::before {
+      width: 600px;
+      height: 600px;
+      background: var(--accent-purple);
+      top: -200px;
+      left: -150px;
+    }
+
+    body::after {
+      width: 700px;
+      height: 700px;
+      background: var(--accent-blue);
+      bottom: -250px;
+      right: -200px;
+    }
+
+    .blob-3 {
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      filter: blur(80px);
+      top: 40%;
+      left: 60%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 1.5rem;
+      text-align: center;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .moon {
+      width: 96px;
+      height: 96px;
+      margin-bottom: 2rem;
+      animation: drift 8s ease-in-out infinite;
+    }
+
+    @keyframes drift {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    h1 {
+      font-size: 4rem;
+      font-weight: 300;
+      letter-spacing: -0.04em;
+      margin-bottom: 1rem;
+    }
+
+    .tagline {
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: var(--text);
+      margin-bottom: 2.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    .description {
+      font-size: 1.125rem;
+      color: var(--text-dim);
+      max-width: 440px;
+      margin-bottom: 3rem;
+    }
+
+    .appstore-badge {
+      display: inline-block;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .appstore-badge:hover {
+      transform: translateY(-2px);
+      opacity: 0.9;
+    }
+
+    .appstore-badge img,
+    .appstore-badge svg {
+      height: 56px;
+      width: auto;
+      display: block;
+    }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      padding: 2rem 1.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    footer a {
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 0.875rem;
+      transition: color 0.2s ease;
+    }
+
+    footer a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 480px) {
+      h1 { font-size: 3rem; }
+      .tagline { font-size: 1.25rem; }
+      .description { font-size: 1rem; }
+      .moon { width: 80px; height: 80px; }
+      main { padding: 3rem 1.25rem; }
+      footer { gap: 1.5rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .moon { animation: none; }
+      .appstore-badge { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="blob-3" aria-hidden="true"></div>
+
+  <main>
+    <svg class="moon" viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg" aria-label="Faraway logo">
+      <path d="M65 12 A 38 38 0 1 0 65 84 A 30 30 0 1 1 65 12 Z" fill="#F5F5F7"/>
+    </svg>
+
+    <h1>faraway</h1>
+    <p class="tagline">Drift wherever you need to be.</p>
+    <p class="description">
+      Ambient soundscapes for sleep, focus, and calm. Mix from a curated library of sounds, or let AI craft the perfect mood.
+    </p>
+
+    <a class="appstore-badge" href="#" aria-label="Download on the App Store">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 56" role="img" aria-hidden="true">
+        <rect width="180" height="56" rx="10" fill="#000" stroke="#F5F5F7" stroke-opacity="0.2"/>
+        <g fill="#F5F5F7">
+          <path d="M37.5 27.8c0-3 2.5-4.5 2.6-4.6-1.4-2.1-3.6-2.4-4.4-2.4-1.9-.2-3.6 1.1-4.6 1.1-.9 0-2.4-1.1-3.9-1-2 .03-3.9 1.2-4.9 3-2.1 3.6-.5 9 1.5 11.9 1 1.4 2.2 3 3.7 2.9 1.5-.06 2.1-.95 3.9-.95 1.8 0 2.4.95 3.9.92 1.6-.03 2.6-1.4 3.6-2.8 1.1-1.6 1.6-3.2 1.6-3.2s-3.1-1.2-3.1-4.6zM34.4 18.7c.8-1 1.4-2.4 1.2-3.7-1.2.05-2.6.8-3.4 1.8-.7.9-1.4 2.3-1.2 3.6 1.3.1 2.6-.7 3.4-1.7z"/>
+          <text x="55" y="25" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif" font-size="9" font-weight="400" letter-spacing="0.5">Download on the</text>
+          <text x="55" y="42" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif" font-size="18" font-weight="600" letter-spacing="-0.3">App Store</text>
+        </g>
+      </svg>
+    </a>
+  </main>
+
+  <footer>
+    <a href="https://legal.getfaraway.app/privacy">Privacy</a>
+    <a href="https://legal.getfaraway.app/support">Support</a>
+    <a href="mailto:hello@getfaraway.app">Contact</a>
+  </footer>
+</body>
+</html>
